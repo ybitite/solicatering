@@ -1,5 +1,5 @@
 # solicatering
-(En cour de développement)       
+    
 Soli Catering est un projet du collectif Living Room à Bern en Suisse. 
 c'est une paltforme de commande en ligne de Catering dans la ville de Bern.  
 Le profit du projet est destiné à aider les personnes en situation précaire dans le Konton de Bern
