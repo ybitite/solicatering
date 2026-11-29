@@ -22,10 +22,14 @@ public abstract class AppSharedPreferences{
         //CREATE NEW INSTANCE WZN IS IT NULL
         if(INSTANCE == null){
             synchronized (AppSharedPreferences.class){
-                INSTANCE = new  AppSharedPreferences() {
-                };
-                sharedPreferences =
-                        Helper.getContext().getSharedPreferences(String.valueOf(R.string.conteur_file_name), Context.MODE_PRIVATE);
+                if (INSTANCE == null) {
+                    //USE THE STRING VALUE OF THE RESOURCE AS FILE NAME, NOT THE GENERATED RESOURCE ID:
+                    //THE ID CAN CHANGE FROM ONE BUILD TO ANOTHER AND THE SAVED CONTEUR WOULD BE LOST
+                    sharedPreferences =
+                            Helper.getContext().getSharedPreferences(Helper.getString(R.string.conteur_file_name), Context.MODE_PRIVATE);
+                    INSTANCE = new AppSharedPreferences() {
+                    };
+                }
             }
         }
         return INSTANCE;
