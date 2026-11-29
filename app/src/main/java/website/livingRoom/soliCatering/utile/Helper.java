@@ -3,12 +3,15 @@ package website.livingRoom.soliCatering.utile;
 
 import android.content.Context;
 import android.content.res.Resources;
+import android.graphics.Color;
 import android.view.View;
 import android.widget.ImageView;
 
 import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.utils.widget.MockView;
 import androidx.navigation.Navigation;
+
+import com.squareup.picasso.Callback;
 
 import website.livingRoom.soliCatering.BuildConfig;
 import website.livingRoom.soliCatering.R;
@@ -40,8 +43,38 @@ public abstract class Helper {
     }
 
     public static void bindPicassoImage( String  imageName, ImageView imageView) {
-        //THE BASE URL COMES FROM local.properties (soli.imageBaseUrl), THE APP LOGO IS SHOWN IF THE SERVER IS NOT REACHABLE
-        AppPicasso.getInstance().load(BuildConfig.IMAGE_BASE_URL + imageName).error(R.drawable.logogray).into(imageView);
+        //A RECYCLED VIEW MAY STILL WAIT FOR THE PICTURE OF ANOTHER ITEM
+        AppPicasso.getInstance().cancelRequest(imageView);
+
+        //NO IMAGE SERVER CONFIGURED (soli.imageBaseUrl IN local.properties) OR NO PICTURE NAME:
+        //SHOW THE PLACEHOLDER AT ONCE INSTEAD OF WAITING FOR A NETWORK TIMEOUT
+        if (BuildConfig.IMAGE_BASE_URL.isEmpty() || imageName == null || imageName.trim().isEmpty()) {
+            showImagePlaceholder(imageView);
+            return;
+        }
+
+        showImagePlaceholder(imageView);
+        AppPicasso.getInstance().load(BuildConfig.IMAGE_BASE_URL + imageName).noPlaceholder().into(imageView, new Callback() {
+            @Override
+            public void onSuccess() {
+                //REAL PICTURE: FILL THE VIEW
+                imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                imageView.setBackgroundColor(Color.TRANSPARENT);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                //SERVER NOT REACHABLE OR PICTURE MISSING: KEEP THE PLACEHOLDER
+                showImagePlaceholder(imageView);
+            }
+        });
+    }
+
+    //PLACEHOLDER: THE APP LOGO (xxxhdpi COPY, SO IT STAYS SMALL), NOT CROPPED, ON A LIGHT BACKGROUND
+    private static void showImagePlaceholder(ImageView imageView) {
+        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        imageView.setBackgroundColor(getColor(R.color.grey_100));
+        imageView.setImageResource(R.drawable.placeholder_logo);
     }
 
 

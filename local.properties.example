@@ -5,5 +5,5 @@
 sdk.dir=/path/to/Android/Sdk
 
 # Base URL of the menu / dish pictures (file name = nomPic column of the database).
-# Optional: defaults to the local test server https://192.168.1.25/solicatering/
+# Optional: empty by default, the app then shows the logo as placeholder (offline demo).
 soli.imageBaseUrl=https://example.org/solicatering/

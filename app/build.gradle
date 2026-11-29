@@ -9,8 +9,9 @@ def localPropertiesFile = rootProject.file('local.properties')
 if (localPropertiesFile.exists()) {
     localPropertiesFile.withInputStream { localProperties.load(it) }
 }
-// BASE URL OF THE DISH / MENU PICTURES (TEST SERVER BY DEFAULT)
-def imageBaseUrl = localProperties.getProperty('soli.imageBaseUrl', 'https://192.168.1.25/solicatering/')
+// BASE URL OF THE DISH / MENU PICTURES. EMPTY BY DEFAULT: THE APP WORKS OFFLINE AND SHOWS THE
+// LOGO AS PLACEHOLDER INSTEAD OF WAITING FOR AN UNREACHABLE SERVER
+def imageBaseUrl = localProperties.getProperty('soli.imageBaseUrl', '')
 
 android {
     compileSdk 33
