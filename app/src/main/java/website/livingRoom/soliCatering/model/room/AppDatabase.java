@@ -60,7 +60,10 @@ public abstract class AppDatabase extends RoomDatabase {
                 if (INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),AppDatabase.class, "RoomDB")
                             .addCallback(sRoomDatabaseCallback)
-                            /*.createFromAsset("database/RoomDB.model")*/
+                            // PRE-POPULATE THE DATABASE ON FIRST LAUNCH WITH THE CATALOGUE SHIPPED IN THE ASSETS
+                            // (events, menus, categories, dishes). WITHOUT IT THE DATABASE IS CREATED EMPTY
+                            // AND THE APP SHOWS NO MENU AT ALL.
+                            .createFromAsset("database/RoomDB.db")
                             .build();
                 }
             }
