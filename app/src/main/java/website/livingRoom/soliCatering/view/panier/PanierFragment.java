@@ -89,7 +89,11 @@ public class PanierFragment extends Fragment {
 
     private void observeDataAndUpdateView(PanierViewModel panierViewModel, ArticlePanierListAdapter articlePanierListAdapter) {
         //OBSERVE DATA FROM LIVE DATA AND UPDATE RV WEN DATA CHANGE
-        panierViewModel.getListArticlePanierAndPlat().observe(getViewLifecycleOwner(), articlePanierListAdapter::submitList);
+        panierViewModel.getListArticlePanierAndPlat().observe(getViewLifecycleOwner(), articles -> {
+            articlePanierListAdapter.submitList(articles);
+            //EMPTY STATE: EXPLAIN HOW TO FILL THE BASKET
+            binding.textViewPanierVide.setVisibility(articles == null || articles.isEmpty() ? View.VISIBLE : View.GONE);
+        });
     }
 
     @Override

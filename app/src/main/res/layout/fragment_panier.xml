@@ -5,6 +5,19 @@
     tools:context="website.livingRoom.soliCatering.view.panier.PanierFragment"
     style="@style/LinearLayoutPrincipaleBlanc">
 
+
+    <!--empty state: shown when the list is empty-->
+    <TextView
+        android:id="@+id/textViewPanierVide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/x_large_margin"
+        android:gravity="center"
+        android:text="@string/text_panier_vide"
+        android:textColor="@color/grey_400"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
     <!--recycle view panier-->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/pRecycler"

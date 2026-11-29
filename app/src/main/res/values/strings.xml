@@ -58,6 +58,8 @@
     <string name="erreur_nombre" translatable="false">- veuillez saisir un nombre entre 30 et 999</string>
     <string name="text_point" translatable="false">P</string>
     <string name="text_personnes">personnes</string>
+    <string name="text_historique_vide">Aucune commande pour le moment.\nChoisissez un menu pour composer votre premier catering.</string>
+    <string name="text_panier_vide">Votre panier est vide.\nChoisissez un menu, puis ajoutez des plats jusqu\'à utiliser tous vos points.</string>
     <string name="text_titre_catering" translatable="false">SoliCatering du </string>
     <string name="text_devise" translatable="false">CHF</string>
     <string name="label_point_restant" translatable="false">"Point restant: "</string>
