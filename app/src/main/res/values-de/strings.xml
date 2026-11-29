@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deutsch (Schweizer Schreibweise: "ss" statt "ß") -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="Typos">
+    <string name="title_home">Start</string>
+    <string name="title_menu">Menüs</string>
+    <string name="title_Historique">Catering</string>
+    <string name="title_panier">Warenkorb</string>
+    <string name="title_categorie">Kategorien</string>
+    <string name="title_plat">Gerichte</string>
+
+    <string name="description_projet_petite">Soli Catering ist ein Projekt des Kollektivs Living Room in Bern: Köchinnen und Köche aus mehreren Kontinenten kochen für Ihre Anlässe, und der Gewinn unterstützt Menschen in prekären Lebenslagen im Kanton Bern.</string>
+    <string name="button_commander">Bestellung aufgeben</string>
+
+    <string name="bt_valider_cmd_0_article">Noch keine Gerichte</string>
+    <string name="bt_valider_cmd">Bestellung bestätigen</string>
+    <string name="text_panier_vide">Ihr Warenkorb ist leer.\nWählen Sie ein Menü und fügen Sie Gerichte hinzu, bis alle Punkte verbraucht sind.</string>
+    <string name="label_point_restant">"Verbleibende Punkte: "</string>
+    <string name="text_aucun_menu">Kein Menü</string>
+
+    <string name="label_renseigner_info_livraison">• Bitte geben Sie die Lieferangaben ein</string>
+    <string name="label_information_de_contact">Kontaktangaben</string>
+    <string name="label_information_de_livraison">Lieferangaben</string>
+    <string name="label_nom">Name</string>
+    <string name="label_prenom">Vorname</string>
+    <string name="label_rue">Strasse</string>
+    <string name="label_numero_rue">Nummer</string>
+    <string name="label_code_postal">PLZ</string>
+    <string name="label_ville">Ort</string>
+    <string name="label_email">E-Mail</string>
+    <string name="label_tel">Telefon</string>
+    <string name="label_date_livraison">Lieferdatum</string>
+    <string name="hint_date_livraison_des">Lieferung ab %1$s</string>
+    <string name="label_heure_livraison">Uhrzeit</string>
+    <string name="label_remarque">Bemerkung (optional)</string>
+    <string name="label_nombre">Personen</string>
+    <string name="bt_valider">Bestätigen</string>
+
+    <string name="erreur_nom">- bitte einen gültigen Namen eingeben</string>
+    <string name="erreur_prenom">- bitte einen gültigen Vornamen eingeben</string>
+    <string name="erreur_rue">- bitte einen gültigen Strassennamen eingeben</string>
+    <string name="erreur_numero_rue">- bitte eine gültige Hausnummer eingeben</string>
+    <string name="erreur_code_postal">- bitte eine gültige Schweizer PLZ eingeben (4 Ziffern)</string>
+    <string name="erreur_ville">- bitte einen gültigen Ort eingeben</string>
+    <string name="erreur_email">- bitte eine gültige E-Mail-Adresse eingeben (beispiel@gmail.com)</string>
+    <string name="erreur_tel">- bitte eine gültige Schweizer Telefonnummer eingeben</string>
+    <string name="erreur_date">- bitte ein Lieferdatum wählen</string>
+    <string name="erreur_heure">- bitte eine Lieferzeit wählen</string>
+    <string name="erreur_remarque">- die Bemerkung darf höchstens 500 Zeichen lang sein</string>
+    <string name="erreur_nombre">- bitte eine Personenzahl zwischen 30 und 999 eingeben</string>
+    <string name="erreur_delai">- Lieferung zu früh für die Vorbereitungszeit: frühestens am %1$s um %2$s</string>
+    <string name="erreur_enregistrement">Die Bestellung konnte nicht gespeichert werden. Bitte erneut versuchen.</string>
+
+    <string name="text_titre_catering">Catering vom</string>
+    <string name="text_historique_vide">Noch keine Bestellung.\nWählen Sie ein Menü, um Ihr erstes Catering zusammenzustellen.</string>
+    <string name="label_prix_du_catering">Preis des Caterings</string>
+    <string name="label_nombre_de_personnes">"Anzahl Personen: "</string>
+    <string name="label_prix_par_personne">"Preis pro Person: "</string>
+    <string name="label_prix_total">"Gesamtpreis: "</string>
+    <string name="label_information_livraison">Lieferung</string>
+    <string name="label_contenu_du_menu">Inhalt des Menüs</string>
+    <string name="label_suivie_de_commande">Bestellstatus</string>
+    <string name="validation_en_cours_label">Wird\ngeprüft</string>
+    <string name="prise_en_charge_label">Ange-\nnommen</string>
+    <string name="preparation_en_cours_label">In Zube-\nreitung</string>
+    <string name="catering_livrer_label">Catering\ngeliefert</string>
+    <string name="bt_annuler_commande">Bestellung stornieren</string>
+    <string name="titre_annuler_commande">Diese Bestellung stornieren?</string>
+    <string name="message_annuler_commande">Die Bestellung vom %1$s wird gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="bt_oui_annuler">Ja, stornieren</string>
+    <string name="bt_garder">Behalten</string>
+
+    <string name="label_nombre_de_point_de_credit">Kreditpunkte</string>
+    <string name="bt_ajouter">Hinzufügen</string>
+    <string name="bt_annuller">Abbrechen</string>
+    <string name="text_personnes">Personen</string>
+
+    <string name="description_image_view_plus">Eine Portion hinzufügen</string>
+    <string name="description_image_view_moin">Eine Portion entfernen</string>
+    <string name="description_image_view_event_principal">Foto des Anlasses</string>
+    <string name="description_image_view_plat">Foto des Gerichts</string>
+    <string name="description_image_view_menu">Foto des Menüs</string>
+    <string name="description_image_view_trait_vertical">Trennlinie</string>
+    <string name="description_image_view_trait_horizontal">Trennlinie</string>
+    <string name="description_image_view_fermer">Schliessen</string>
+    <string name="description_image_view_information_livraison">Lieferangaben</string>
+    <string name="description_image_view_information_contact">Kontaktangaben</string>
+    <string name="description_image_view_vegi">Zeigt an, ob das Gericht vegetarisch ist</string>
+    <string name="description_image_view_categorie">Foto der Kategorie</string>
+    <string name="description_image_view_check_box">Schritt des Bestellstatus</string>
+    <string name="description_image_view_logo_soli_catering">Logo Soli Catering</string>
+</resources>

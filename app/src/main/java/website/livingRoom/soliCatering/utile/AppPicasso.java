@@ -1,5 +1,7 @@
 package website.livingRoom.soliCatering.utile;
 
+import android.annotation.SuppressLint;
+
 
 
 import com.squareup.picasso.OkHttp3Downloader;
@@ -14,6 +16,8 @@ import java.security.NoSuchAlgorithmException;
 public abstract class AppPicasso {
     //FIELD
     /*DEFINED A SINGLETON, PREVENT MULTIPLE INSTANCES AT THE SAME TIME.*/
+    //HOLDS THE APPLICATION CONTEXT ONLY (Helper.getContext()), NOT AN ACTIVITY: NO LEAK
+    @SuppressLint("StaticFieldLeak")
     private static volatile Picasso INSTANCE;
     
 

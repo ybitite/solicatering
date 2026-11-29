@@ -244,8 +244,10 @@
 
                             android:hint="@string/label_date_livraison"
                             android:inputType="none"
-                            android:focusable="false"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
                             android:clickable="true"
+                            tools:ignore="TextFields"
                             android:text="@={viewModel.informationLivraison.dateLivr}"
 
                             android:ems="10"
@@ -262,8 +264,10 @@
 
                             android:hint="@string/label_heure_livraison"
                             android:inputType="none"
-                            android:focusable="false"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
                             android:clickable="true"
+                            tools:ignore="TextFields"
                             android:text="@={viewModel.informationLivraison.heurLivr}"
 
                             android:ems="8"
