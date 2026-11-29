@@ -1,5 +1,6 @@
 package website.livingRoom.soliCatering.view.plat.rv;
 
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -20,6 +21,8 @@ public class PlatsHolder extends RecyclerView.ViewHolder implements View.OnClick
     //FIELD
     private ItemClickListener itemClickListener;
     private final ModelPlatsBinding binding;
+    //DEFAULT CARD COLOR (THEME colorPrimary) TO RESTORE ON A RECYCLED VIEW
+    private final ColorStateList defaultCardColor;
     private final ConteurViewModel conteurViewModel;
 
     public PlatsHolder(ModelPlatsBinding modelPlatsBinding, ConteurViewModel conteurViewModel) {
@@ -29,6 +32,7 @@ public class PlatsHolder extends RecyclerView.ViewHolder implements View.OnClick
 
         // instantiate binding object
         binding = modelPlatsBinding;
+        defaultCardColor = binding.cardViewPlat.getCardBackgroundColor();
 
         //SET CLICK LISTENER IN ITEM
         itemView.setOnClickListener(this);
@@ -38,7 +42,7 @@ public class PlatsHolder extends RecyclerView.ViewHolder implements View.OnClick
 
     @Override
     public void onClick(View v) {
-        this.itemClickListener.onItemClick(v, getLayoutPosition());
+        if (itemClickListener != null) itemClickListener.onItemClick(v, getLayoutPosition());
     }
     public void setItemClickListener(ItemClickListener ic) {
         this.itemClickListener = ic;
@@ -77,8 +81,12 @@ public class PlatsHolder extends RecyclerView.ViewHolder implements View.OnClick
         if (conteurViewModel.getConteur().isEnoughRestePoint(plat.getPoint())) {
             //navigate to dialog en click
             setItemClickListener((v, pos) -> navigateToDialogPlat(plat, platViewModel));
+            //A RECYCLED VIEW MAY HAVE BEEN BLOCKED FOR ANOTHER DISH: MAKE IT CLICKABLE AND NORMAL AGAIN
+            itemView.setClickable(true);
+            binding.cardViewPlat.setCardBackgroundColor(defaultCardColor);
         }
         else {
+            setItemClickListener(null);
             Helper.blockItem(R.color.red_100,false,itemView,binding.cardViewPlat);
         }
     }
