@@ -23,4 +23,8 @@ public interface MenuDAO {
     //select current menu
     @Query("select * from menus where point like :actuelMenuPoint limit 1")
     Menu getMenus(int actuelMenuPoint);
+
+    //OBSERVE THE MENU OF THE CURRENT ORDER (USED BY THE DELIVERY FORM FOR THE NOTICE)
+    @Query("select * from menus where point = :actuelMenuPoint limit 1")
+    LiveData<Menu> observeMenu(int actuelMenuPoint);
 }

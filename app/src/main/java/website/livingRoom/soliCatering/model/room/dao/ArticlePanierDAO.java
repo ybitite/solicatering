@@ -37,6 +37,11 @@ public interface ArticlePanierDAO {
     @Query("DELETE FROM articlepaniers WHERE idPanier LIKE :idPanier")
     void deleteArticlePanier(int idPanier);
 
+    //LONGEST PREPARATION TIME (DAYS) OF THE DISHES OF A BASKET, NULL WHEN THE BASKET IS EMPTY
+    @Query("SELECT MAX(plats.tempsEnJour) FROM articlepaniers JOIN plats ON plats.id = articlepaniers.idPlats " +
+            "WHERE articlepaniers.idPanier = :idPanier")
+    LiveData<Integer> observeTempsPreparationMax(int idPanier);
+
     //DELETE GIVING ARTICLE PANIER
     @Delete
     void deleteArticlePanier(ArticlePanier... articlePaniers);

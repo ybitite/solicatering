@@ -76,6 +76,13 @@ public class FormulaireEtat extends BaseObservable {
         notifyPropertyChanged(BR.visibilityError);
     }
 
+    /*SHOW AN ERROR THAT DOES NOT COME FROM ONE FIELD (FOR EXAMPLE THE DELIVERY NOTICE)*/
+    public void afficherErreur(String message) {
+        errorBuilder = new StringBuilder(message);
+        setVisibilityError(View.VISIBLE);
+        notifyPropertyChanged(BR.errorMessage);
+    }
+
     /*RESET THE VALIDATION RESULTS FOR A NEW FORM.
      THE RESULTS ARE STATIC: WITHOUT THIS RESET THE FLAGS OF THE PREVIOUS ORDER STAYED TRUE, SO A
      SECOND ORDER COULD BE SENT WITH EMPTY FIELDS (NullPointerException ON getNomPrenom, ORDER LOST)*/

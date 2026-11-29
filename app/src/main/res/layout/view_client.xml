@@ -243,7 +243,9 @@
                             style="@style/EditeTextFormulaire"
 
                             android:hint="@string/label_date_livraison"
-                            android:inputType="date"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="true"
                             android:text="@={viewModel.informationLivraison.dateLivr}"
 
                             android:ems="10"
@@ -259,7 +261,9 @@
                             style="@style/EditeTextFormulaire"
 
                             android:hint="@string/label_heure_livraison"
-                            android:inputType="time"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="true"
                             android:text="@={viewModel.informationLivraison.heurLivr}"
 
                             android:ems="8"

@@ -1,6 +1,8 @@
 package website.livingRoom.soliCatering.model.entitys;
 
 
+import androidx.room.ColumnInfo;
+
 import java.util.Objects;
 
 import website.livingRoom.soliCatering.R;
@@ -12,13 +14,17 @@ public class Menu extends Entite {
     private final int point;
     private final float prix;
     private final String info;
+    //NOTICE NEEDED TO ORDER THIS MENU, IN HOURS (SCHEMA VERSION 2)
+    @ColumnInfo(defaultValue = "24")
+    private final int delaiHeures;
 
     //CONSTRUCTOR
-    public Menu(int id, String nom, String discription, int idPic, String nomPic, int point, float prix, String info) {
+    public Menu(int id, String nom, String discription, int idPic, String nomPic, int point, float prix, String info, int delaiHeures) {
         super(id, nom, discription, idPic, nomPic);
         this.point = point;
         this.prix = prix;
         this.info = info;
+        this.delaiHeures = delaiHeures;
     }
 
     //PROPRIETY
@@ -32,6 +38,10 @@ public class Menu extends Entite {
 
     public String getInfo() {
         return info;
+    }
+
+    public int getDelaiHeures() {
+        return delaiHeures;
     }
 
     public String getPrixFormat(){
@@ -48,11 +58,11 @@ public class Menu extends Entite {
         if (!(o instanceof Menu)) return false;
         if (!super.equals(o)) return false;
         Menu menu = (Menu) o;
-        return point == menu.point && Float.compare(menu.prix, prix) == 0 && Objects.equals(info, menu.info);
+        return point == menu.point && Float.compare(menu.prix, prix) == 0 && Objects.equals(info, menu.info) && delaiHeures == menu.delaiHeures;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), point, prix, info);
+        return Objects.hash(super.hashCode(), point, prix, info, delaiHeures);
     }
 }
