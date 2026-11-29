@@ -35,7 +35,7 @@ public class FormulaireEtat extends BaseObservable {
     @Ignore
     public static boolean HEURE_LVR_OK = false;
     @Ignore
-    public static boolean REMARQUE_OK = false;
+    public static boolean REMARQUE_OK = true;
     @Ignore
     public static boolean NOMBRE_OK = false;
     @Ignore
@@ -74,6 +74,26 @@ public class FormulaireEtat extends BaseObservable {
     public void setVisibilityError(int visibilityError) {
         this.visibilityError = visibilityError;
         notifyPropertyChanged(BR.visibilityError);
+    }
+
+    /*RESET THE VALIDATION RESULTS FOR A NEW FORM.
+     THE RESULTS ARE STATIC: WITHOUT THIS RESET THE FLAGS OF THE PREVIOUS ORDER STAYED TRUE, SO A
+     SECOND ORDER COULD BE SENT WITH EMPTY FIELDS (NullPointerException ON getNomPrenom, ORDER LOST)*/
+    public static void resetEtatFormulaire() {
+        NOM_OK = false;
+        PRENOM_OK = false;
+        RUE_OK = false;
+        NUMERO_RUE_OK = false;
+        CODE_POSTAL_OK = false;
+        VILLE_OK = false;
+        EMAIL_OK = false;
+        NUM_TEL_OK = false;
+        DATE_LVR_OK = false;
+        HEURE_LVR_OK = false;
+        //THE REMARK IS OPTIONAL: AN EMPTY REMARK IS VALID
+        REMARQUE_OK = true;
+        NOMBRE_OK = false;
+        ALL_EXPRESSION_VALID = false;
     }
 
     //OVERRIDE METHODE

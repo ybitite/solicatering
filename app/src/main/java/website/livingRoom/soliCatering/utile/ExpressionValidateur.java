@@ -6,7 +6,8 @@ import kotlin.ranges.IntRange;
 
 public abstract class ExpressionValidateur {
     //FIELD STATIC FOR PATTERN
-    private final static String GENERAL_PATTERN = "^[a-zA-Z_\\däöüÄÖÜùûÿàâæéèêëïîôœÙÛŸÀÂÆÉÈÊËÏÎÔŒ' ]*$";
+    //LETTERS (WITH ACCENTS), DIGITS, APOSTROPHE, SPACE, HYPHEN AND DOT: "La Chaux-de-Fonds", "St. Gallen"
+    private final static String GENERAL_PATTERN = "^[a-zA-Z_\\däöüÄÖÜùûÿàâæéèêëïîôœÙÛŸÀÂÆÉÈÊËÏÎÔŒ' .-]*$";
     private final static String NUMERO_RUE_PATTERN = "^\\d{1,6}$";
     private final static String CODE_POSTAL_PATTERN = "^\\d{4}$";
     private final static String DATE_PATTERN = "^(0?[1-9]|[12]\\d|3[01])/(0?[1-9]|1[0-2])/(19|20)\\d{2}$";
@@ -59,8 +60,10 @@ public abstract class ExpressionValidateur {
         return Pattern.matches(HEURE_PATTERN, value);
     }
 
+    //THE REMARK IS OPTIONAL AND FREE TEXT (PUNCTUATION ALLOWED), ONLY LIMITED TO 500 CHARACTERS
+    //AS SAID BY THE ERROR MESSAGE. BEFORE, A COMMA OR A DOT MADE THE WHOLE FORM INVALID
     public static boolean validRemarque(String value) {
-        return Pattern.matches(GENERAL_PATTERN, value) && new IntRange(1, 501).contains(value.length());
+        return value == null || value.length() <= 500;
     }
 
     public static boolean validNombre(String value) {

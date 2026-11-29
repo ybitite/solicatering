@@ -9,6 +9,7 @@ import website.livingRoom.soliCatering.model.entitys.Client;
 import website.livingRoom.soliCatering.model.entitys.InformationLivraison;
 import website.livingRoom.soliCatering.model.entitys.Menu;
 import website.livingRoom.soliCatering.repository.MenuRepository;
+import website.livingRoom.soliCatering.utile.FormulaireEtat;
 
 public class ClientViewModel extends AndroidViewModel {
     //FIELD
@@ -22,6 +23,8 @@ public class ClientViewModel extends AndroidViewModel {
         super(application);
 
         menuRepository = new MenuRepository(application);
+        //NEW ORDER FORM: FORGET THE VALIDATION RESULTS OF THE PREVIOUS ONE
+        FormulaireEtat.resetEtatFormulaire();
         client = new Client();
         informationLivraison = new InformationLivraison();
     }
