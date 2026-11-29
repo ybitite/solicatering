@@ -71,7 +71,7 @@ public class PanierHolder extends RecyclerView.ViewHolder implements View.OnClic
 
 
         //set properties to rv
-        binding.miniAPRecyclerView.setLayoutManager(new LinearLayoutManager(Helper.getContext(), LinearLayoutManager.HORIZONTAL, true));
+        binding.miniAPRecyclerView.setLayoutManager(new LinearLayoutManager(Helper.getContext(), LinearLayoutManager.VERTICAL, false));
         binding.miniAPRecyclerView.setItemAnimator(new DefaultItemAnimator());
 
         //  this data is already observed

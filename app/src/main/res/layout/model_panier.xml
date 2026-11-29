@@ -270,9 +270,10 @@
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/miniAPRecyclerView"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal" />
+                        android:nestedScrollingEnabled="false"
+                        android:orientation="vertical" />
                 </LinearLayout>
                 <!--titre section suivie commande-->
                 <TextView
