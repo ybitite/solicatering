@@ -7,6 +7,8 @@ import android.graphics.Color;
 import android.view.View;
 import android.widget.ImageView;
 
+import java.util.Locale;
+
 import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.utils.widget.MockView;
 import androidx.navigation.Navigation;
@@ -36,6 +38,11 @@ public abstract class Helper {
 
     public static int getColor(int colorId) {
         return getResources().getColor(colorId);
+    }
+
+    /*PRICE WITH TWO DECIMALS AND THE CURRENCY: "30.00 CHF" (IT WAS "30.0 CHF")*/
+    public static String formatPrix(float prix) {
+        return String.format(Locale.ROOT, "%.2f %s", prix, getString(R.string.text_devise));
     }
 
     public static String getString(int idStringResource){

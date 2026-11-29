@@ -45,7 +45,7 @@ public class Menu extends Entite {
     }
 
     public String getPrixFormat(){
-        return prix + " " + Helper.getString(R.string.text_devise);
+        return Helper.formatPrix(prix);
     }
     public String getPointFormat(){
         return point + " " + Helper.getString(R.string.text_point);

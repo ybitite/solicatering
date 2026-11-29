@@ -54,7 +54,9 @@ public class Conteur extends BaseObservable {
     @Bindable
     public String getNameFormat() {
         //get resources from AppUtil
-        return name + " (" + pointDepart + ") "+ Helper.getString(R.string.text_point);
+        //"Menu Royal (20 P)"; WITHOUT MENU THE NAME IS EMPTY ON A FRESH INSTALL: SHOW "Aucun menu"
+        String nom = name == null || name.isEmpty() ? Helper.getString(R.string.text_aucun_menu) : name;
+        return nom + " (" + pointDepart + " " + Helper.getString(R.string.text_point) + ")";
     }
     @Bindable
     public String getPointResteFormat() {
