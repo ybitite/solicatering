@@ -2,9 +2,9 @@ package website.livingRoom.soliCatering.view.client;
 
 
 
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
-
-import java.util.concurrent.TimeUnit;
 
 import website.livingRoom.soliCatering.R;
 import website.livingRoom.soliCatering.databinding.ViewClientBinding;
@@ -20,6 +20,8 @@ import website.livingRoom.soliCatering.viewModel.ClientViewModel;
 import website.livingRoom.soliCatering.viewModel.ConteurViewModel;
 
 public class DialogClientHolder {
+    //HANDLER TO RUN THE NAVIGATION BACK ON THE UI THREAD
+    private static final Handler MAIN_THREAD = new Handler(Looper.getMainLooper());
 
 
     private final ViewClientBinding binding;
@@ -57,26 +59,28 @@ public class DialogClientHolder {
     private void onValiderClick(){
         /*CHECK IF ALL EXPRESSION ALL ACCEPTED*/
         if (clientViewModel.getClient().checkAllExpression()) {
+            //AVOID A SECOND ORDER WITH A DOUBLE TAP WHILE THE FIRST ONE IS SAVED
+            binding.buttonValider.setEnabled(false);
 
-        /* ... go to be excute in background because all
-          this bloc and data access on one shut can have impact to the UI if we use UI thread**/
-            AppDatabase.getDatabaseWriteExecutor().execute(this::run);
-            AppDatabase.databaseWriteExecutor.shutdown();
-            try {
-                if(AppDatabase.databaseWriteExecutor.awaitTermination(30, TimeUnit.SECONDS)){
-                    //create default conteur
-                    conteurViewModel.resetConteur();
-
-                    Helper.naviguer(R.id.action_global_navigation_historique);
-                }
-            } catch (InterruptedException e) {
-                Log.e("time out add panier",e.getMessage());
-            }
-
+        /* SAVE CLIENT AND PANIER ON A WORKER THREAD, THEN COME BACK TO THE UI THREAD.
+          THE PREVIOUS VERSION BLOCKED THE UI THREAD UP TO 30 S WITH awaitTermination (ANR RISK)
+          AND RESET THE CONTEUR EVEN WHEN THE INSERT HAD FAILED (ORDER LOST SILENTLY)**/
+            AppDatabase.getDatabaseWriteExecutor().execute(() -> {
+                boolean saved = run();
+                MAIN_THREAD.post(() -> {
+                    if (saved) {
+                        //create default conteur
+                        conteurViewModel.resetConteur();
+                        Helper.naviguer(R.id.action_global_navigation_historique);
+                    } else {
+                        binding.buttonValider.setEnabled(true);
+                    }
+                });
+            });
         }
     }
 
-    private void run() {
+    private boolean run() {
         try {
             Client client = clientViewModel.getClient();
 
@@ -93,9 +97,11 @@ public class DialogClientHolder {
 
             //insert panier in date base
             panierRepository.insertPanier(panier);
+            return true;
         }
         catch (Exception exception){
-            Log.e("add client failed",exception.getMessage());
+            Log.e("DialogClientHolder", "add client failed", exception);
+            return false;
         }
 
     }
