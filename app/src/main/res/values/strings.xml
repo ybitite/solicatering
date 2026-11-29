@@ -58,6 +58,12 @@
     <string name="erreur_nombre" translatable="false">- veuillez saisir un nombre entre 30 et 999</string>
     <string name="text_point" translatable="false">P</string>
     <string name="text_personnes">personnes</string>
+    <string name="bt_annuler_commande">Annuler la commande</string>
+    <string name="titre_annuler_commande">Annuler cette commande ?</string>
+    <string name="message_annuler_commande">La commande du %1$s sera supprimée. Cette action est définitive.</string>
+    <string name="bt_oui_annuler">Oui, annuler</string>
+    <string name="bt_garder">Garder</string>
+    <string name="erreur_enregistrement">La commande n\'a pas pu être enregistrée. Réessayez.</string>
     <string name="text_historique_vide">Aucune commande pour le moment.\nChoisissez un menu pour composer votre premier catering.</string>
     <string name="text_panier_vide">Votre panier est vide.\nChoisissez un menu, puis ajoutez des plats jusqu\'à utiliser tous vos points.</string>
     <string name="text_titre_catering" translatable="false">SoliCatering du </string>

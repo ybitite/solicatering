@@ -24,6 +24,10 @@ public interface ClientDAO {
     @Query("SELECT * FROM clients")
     LiveData<List<Client>> getClient();
 
+    //LAST SAVED CLIENT (TO PRE-FILL THE CONTACT OF THE NEXT ORDER)
+    @Query("SELECT * FROM clients ORDER BY idClient DESC LIMIT 1")
+    LiveData<Client> observeDernierClient();
+
     //UPDATE CLIENT
     @Update
     int update(Client... clients);

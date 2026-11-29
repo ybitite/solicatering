@@ -24,6 +24,10 @@ public interface PanierDAO {
     @Query("SELECT * FROM paniers ORDER BY etat ASC")
     LiveData<List<PanierWithAarticlePanierAndPlat>> getPanierWithArticlePanierAndPlats();
 
+    //LAST ORDER (TO PRE-FILL THE DELIVERY ADDRESS OF THE NEXT ONE)
+    @Query("SELECT * FROM paniers ORDER BY id DESC LIMIT 1")
+    LiveData<Panier> observeDerniereCommande();
+
     //DELETE CURENT  PANIER
     @Query("DELETE FROM paniers WHERE id LIKE :idPanier")
     void deletePanier(int idPanier);

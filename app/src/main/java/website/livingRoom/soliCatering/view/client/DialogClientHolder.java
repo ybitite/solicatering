@@ -7,6 +7,7 @@ import android.app.TimePickerDialog;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.lifecycle.LifecycleOwner;
 
@@ -63,6 +64,10 @@ public class DialogClientHolder {
         //DATE AND TIME ARE CHOSEN WITH THE SYSTEM PICKERS (NO TYPING MISTAKE, NO DATE BEFORE THE NOTICE)
         binding.editTextDate.setOnClickListener(v -> choisirDate());
         binding.editTextTime.setOnClickListener(v -> choisirHeure());
+
+        //CONTACT AND ADDRESS OF THE PREVIOUS ORDER
+        clientViewModel.getDernierClient().observe(lifecycleOwner, clientViewModel::preRemplirContact);
+        clientViewModel.getDerniereCommande().observe(lifecycleOwner, clientViewModel::preRemplirAdresse);
 
         //NOTICE OF THIS ORDER: SHOW THE FIRST POSSIBLE DELIVERY IN THE DATE FIELD
         clientViewModel.getDelaiHeures(conteurViewModel.getConteur().getPointDepart(), conteurViewModel.getConteur().getPanierActuel())
@@ -134,7 +139,9 @@ public class DialogClientHolder {
                         conteurViewModel.resetConteur();
                         Helper.naviguer(R.id.action_global_navigation_historique);
                     } else {
+                        //SAVE FAILED: KEEP THE BASKET AND TELL THE USER
                         binding.buttonValider.setEnabled(true);
+                        Toast.makeText(binding.getRoot().getContext(), R.string.erreur_enregistrement, Toast.LENGTH_LONG).show();
                     }
                 });
             });

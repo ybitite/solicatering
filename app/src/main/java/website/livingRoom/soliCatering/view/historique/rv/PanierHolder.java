@@ -6,6 +6,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -15,7 +16,9 @@ import java.util.List;
 import website.livingRoom.soliCatering.R;
 import website.livingRoom.soliCatering.databinding.ModelPanierBinding;
 import website.livingRoom.soliCatering.model.entitys.ArticlePanierAndPlat;
+import website.livingRoom.soliCatering.model.entitys.Panier;
 import website.livingRoom.soliCatering.model.entitys.PanierWithAarticlePanierAndPlat;
+import website.livingRoom.soliCatering.repository.PanierRepository;
 import website.livingRoom.soliCatering.utile.Helper;
 import website.livingRoom.soliCatering.view.panier.rvpanier.ArticlePanierListAdapter;
 
@@ -53,6 +56,7 @@ public class PanierHolder extends RecyclerView.ViewHolder implements View.OnClic
 
         //bind imbricated recycle view
         bindSecondRecycleView(panierWithAarticlePanierAndPlat.listArticlePanierAndPlat);
+        bindAnnulation(panierWithAarticlePanierAndPlat.panier);
 
 
     }
@@ -79,6 +83,19 @@ public class PanierHolder extends RecyclerView.ViewHolder implements View.OnClic
     }
 
     //bind suivi de commande
+
+    /*AN ORDER STILL WAITING FOR VALIDATION (ETAT 1) CAN BE CANCELLED, AFTER A CONFIRMATION*/
+    void bindAnnulation(Panier panier) {
+        boolean annulable = panier.getEtat() == 1;
+        binding.buttonAnnulerCommande.setVisibility(annulable ? View.VISIBLE : View.GONE);
+        binding.buttonAnnulerCommande.setOnClickListener(annulable ? v -> new AlertDialog.Builder(v.getContext())
+                .setTitle(R.string.titre_annuler_commande)
+                .setMessage(v.getContext().getString(R.string.message_annuler_commande, panier.getInformationLivraison().getDateLivr()))
+                .setPositiveButton(R.string.bt_oui_annuler, (dialog, which) ->
+                        new PanierRepository(v.getContext()).annulerCommande(panier.getId()))
+                .setNegativeButton(R.string.bt_garder, null)
+                .show() : null);
+    }
 
     void bindSuiviCommande(int etat) {
 
