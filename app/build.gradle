@@ -33,10 +33,31 @@ android {
         buildConfigField "String", "IMAGE_BASE_URL", "\"" + imageBaseUrl + "\""
     }
 
+    // RELEASE SIGNING: KEYSTORE DESCRIBED IN local.properties (NEVER COMMITTED), SEE local.properties.example.
+    // WITHOUT IT THE RELEASE APK IS UNSIGNED; soli.releaseWithDebugKey=true SIGNS IT WITH THE DEBUG KEY
+    // TO TRY THE RELEASE BUILD ON AN EMULATOR (NOT FOR DISTRIBUTION).
+    signingConfigs {
+        release {
+            if (localProperties.getProperty('soli.storeFile')) {
+                storeFile file(localProperties.getProperty('soli.storeFile'))
+                storePassword localProperties.getProperty('soli.storePassword')
+                keyAlias localProperties.getProperty('soli.keyAlias')
+                keyPassword localProperties.getProperty('soli.keyPassword')
+            }
+        }
+    }
+
     buildTypes {
         release {
-            minifyEnabled false
+            // R8: SMALLER APK, CODE AND UNUSED RESOURCES REMOVED
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (localProperties.getProperty('soli.storeFile')) {
+                signingConfig signingConfigs.release
+            } else if (localProperties.getProperty('soli.releaseWithDebugKey') == 'true') {
+                signingConfig signingConfigs.debug
+            }
         }
     }
     compileOptions {
@@ -46,6 +67,11 @@ android {
     buildFeatures {
         viewBinding true
         dataBinding true
+    }
+
+    // EXPORTED ROOM SCHEMAS ARE NEEDED BY THE MIGRATION TEST
+    sourceSets {
+        androidTest.assets.srcDirs += files("$projectDir/schemas".toString())
     }
 
     buildToolsVersion '33.0.1'
@@ -71,6 +97,11 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-contrib:3.5.1'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test:rules:1.5.0'
+    androidTestImplementation 'androidx.room:room-testing:2.5.2'
+    androidTestImplementation 'androidx.arch.core:core-testing:2.2.0'
     implementation 'androidx.room:room-common:2.5.2'
     implementation 'androidx.room:room-runtime:2.5.2'
     annotationProcessor 'androidx.room:room-compiler:2.5.2'
