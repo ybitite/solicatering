@@ -5,7 +5,6 @@ import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.ViewMatchers.hasDescendant;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
@@ -71,13 +70,14 @@ public class ParcoursCommandeTest {
         }
     }
 
-    private static void cliquerElement(int idListe, String texte) {
+    //THE ITEMS USE DATA BINDING (TEXT SET ON THE NEXT FRAME): CLICK THE DISPLAYED TEXT, THE TOUCH GOES TO THE ITEM
+    private static void cliquerElement(String texte) {
         attendre(withText(texte));
-        onView(withId(idListe)).perform(RecyclerViewActions.actionOnItem(hasDescendant(withText(texte)), click()));
+        onView(withText(texte)).perform(click());
     }
 
     private void ajouterPlat(String plat) {
-        cliquerElement(R.id.plRecycler, plat);
+        cliquerElement(plat);
         attendre(withId(R.id.buttonAjouterPanier));
         onView(withId(R.id.buttonAjouterPanier)).perform(click());
     }
@@ -109,12 +109,14 @@ public class ParcoursCommandeTest {
         attendre(withText(R.string.button_commander));
         onView(withText(R.string.button_commander)).perform(click());
         attendre(withText("Menu Royal"));
-        onView(withId(R.id.mRecycler)).perform(RecyclerViewActions.actionOnItem(hasDescendant(withText("Menu Petite Faim")), click()));
+        //MENUS ARE SORTED BY POINTS (20, 15, 10, 5): "Menu Petite Faim" IS THE 4TH, BELOW THE FOLD
+        onView(withId(R.id.mRecycler)).perform(RecyclerViewActions.scrollToPosition(3));
+        cliquerElement("Menu Petite Faim");
 
         //3 + 2 POINTS: A SALAD, THEN A SAUCE (THE APP GOES BACK TO THE CATEGORIES BY ITSELF)
-        cliquerElement(R.id.cRecycler, "Salades traditionnelles");
+        cliquerElement("Salades traditionnelles");
         ajouterPlat("Salade chlada");
-        cliquerElement(R.id.cRecycler, "Sauces mijotées");
+        cliquerElement("Sauces mijotées");
         ajouterPlat("Zaalouk");
 
         //ALL POINTS USED: THE BASKET OPENS, THE ORDER CAN BE CONFIRMED
