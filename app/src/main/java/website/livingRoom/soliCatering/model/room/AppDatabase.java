@@ -1,7 +1,6 @@
 package website.livingRoom.soliCatering.model.room;
 
 import android.content.Context;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.room.Database;
@@ -11,7 +10,6 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 
 import website.livingRoom.soliCatering.model.entitys.ArticlePanier;
 import website.livingRoom.soliCatering.model.entitys.Categorie;
@@ -40,8 +38,10 @@ public abstract class AppDatabase extends RoomDatabase {
     private static volatile AppDatabase INSTANCE;
     /*FIXED THREAD POOL*/
     public static final int NUMBER_OF_THREADS = 4;
-    /* EXECUTOR SERVICE TO RUN DATA BASE OPERATIONS ASYNCHRONOUSLY ON A BACKGROUND THREAD*/
-    public static  ExecutorService databaseWriteExecutor =
+    /* EXECUTOR SERVICE TO RUN DATA BASE OPERATIONS ASYNCHRONOUSLY ON A BACKGROUND THREAD.
+     ONE POOL FOR THE WHOLE LIFE OF THE APP: IT IS NEVER SHUT DOWN (THE FRAGMENTS USED TO SHUT IT DOWN
+     IN onPause AND WAIT UP TO 5 S ON THE UI THREAD, AND A WRITE COULD BE REJECTED IN BETWEEN)*/
+    private static final ExecutorService databaseWriteExecutor =
             Executors.newFixedThreadPool(NUMBER_OF_THREADS);
 
     //METHODE
@@ -83,18 +83,6 @@ public abstract class AppDatabase extends RoomDatabase {
     };
 
     public static ExecutorService getDatabaseWriteExecutor() {
-        if (AppDatabase.databaseWriteExecutor.isShutdown()){
-            AppDatabase.databaseWriteExecutor = Executors.newFixedThreadPool(AppDatabase.NUMBER_OF_THREADS);
-        }
         return databaseWriteExecutor;
-    }
-
-    public static void shutdownAfterTermination(){
-        AppDatabase.databaseWriteExecutor.shutdown();
-        try {
-            AppDatabase.databaseWriteExecutor.awaitTermination(5, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            Log.e("await time passed",e.getMessage());
-        }
     }
 }
