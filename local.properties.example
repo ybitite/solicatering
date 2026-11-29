@@ -1,0 +1,9 @@
+# Copy this file to local.properties (never commit local.properties).
+# Copier ce fichier en local.properties (ne jamais le commiter).
+
+# Path of the Android SDK (Android Studio fills it automatically).
+sdk.dir=/path/to/Android/Sdk
+
+# Base URL of the menu / dish pictures (file name = nomPic column of the database).
+# Optional: defaults to the local test server https://192.168.1.25/solicatering/
+soli.imageBaseUrl=https://example.org/solicatering/

@@ -10,6 +10,7 @@ import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.utils.widget.MockView;
 import androidx.navigation.Navigation;
 
+import website.livingRoom.soliCatering.BuildConfig;
 import website.livingRoom.soliCatering.R;
 
 
@@ -39,7 +40,8 @@ public abstract class Helper {
     }
 
     public static void bindPicassoImage( String  imageName, ImageView imageView) {
-        AppPicasso.getInstance().load(getResources().getString(R.string.url_image_picasso) + imageName).into(imageView);
+        //THE BASE URL COMES FROM local.properties (soli.imageBaseUrl), THE APP LOGO IS SHOWN IF THE SERVER IS NOT REACHABLE
+        AppPicasso.getInstance().load(BuildConfig.IMAGE_BASE_URL + imageName).error(R.drawable.logogray).into(imageView);
     }
 
 

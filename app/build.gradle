@@ -3,6 +3,15 @@ plugins {
 
 }
 
+// LOCAL, NON VERSIONED SETTINGS (SEE local.properties.example)
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+// BASE URL OF THE DISH / MENU PICTURES (TEST SERVER BY DEFAULT)
+def imageBaseUrl = localProperties.getProperty('soli.imageBaseUrl', 'https://192.168.1.25/solicatering/')
+
 android {
     compileSdk 33
 
@@ -19,6 +28,8 @@ android {
             }
         }
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "IMAGE_BASE_URL", "\"" + imageBaseUrl + "\""
     }
 
     buildTypes {
