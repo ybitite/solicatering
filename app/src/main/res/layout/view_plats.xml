@@ -68,7 +68,9 @@
                         android:text="@{plat.nom}"
                         android:hint="@string/titre_plat"
 
+                        android:layout_width="0dp"
                         android:layout_margin="@dimen/medium_margin"
+                        app:layout_constraintEnd_toStartOf="@+id/imageViewDegureEpice"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/imageViewPlatTop" />
 

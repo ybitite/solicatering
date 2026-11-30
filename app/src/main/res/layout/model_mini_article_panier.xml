@@ -12,11 +12,13 @@
 
     <LinearLayout
         android:id="@+id/linearLayoutMiniArticlePanier"
-        style="@style/cardViewPrincipalRVBlanc.WrapContent">
+        style="@style/cardViewPrincipalRVBlanc.WrapContent"
+        android:layout_width="match_parent">
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardViewMiniArticlePanier"
             style="@style/MarginSmall"
+            android:layout_width="match_parent"
             app:cardCornerRadius="@dimen/radius_small">
 
 

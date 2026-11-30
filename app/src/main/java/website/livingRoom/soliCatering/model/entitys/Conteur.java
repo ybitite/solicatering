@@ -136,7 +136,8 @@ public class Conteur extends BaseObservable {
     }
 
     public void resetConteur(){
-        setName(Helper.getString(R.string.text_aucun_menu));
+        //EMPTY NAME: getNameFormat() SHOWS "Aucun menu" IN THE CURRENT LANGUAGE (IT WAS SAVED IN FRENCH)
+        setName("");
         setPointDepart(0);
         setPointReste(0);
         setCategorieActuel(0);

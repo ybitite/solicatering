@@ -24,7 +24,7 @@ public class MiniArticlePanierHolder extends RecyclerView.ViewHolder implements 
 
     public static MiniArticlePanierHolder create(ViewGroup parent) {
         ModelMiniArticlePanierBinding modelMiniArticlePanierBinding = ModelMiniArticlePanierBinding
-                .inflate(LayoutInflater.from(parent.getContext()));
+                .inflate(LayoutInflater.from(parent.getContext()), parent, false); //WITH THE PARENT: KEEPS match_parent
         return new MiniArticlePanierHolder(modelMiniArticlePanierBinding);
     }
 
