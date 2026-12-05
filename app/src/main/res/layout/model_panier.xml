@@ -270,9 +270,10 @@
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/miniAPRecyclerView"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal" />
+                        android:nestedScrollingEnabled="false"
+                        android:orientation="vertical" />
                 </LinearLayout>
                 <!--titre section suivie commande-->
                 <TextView
@@ -287,11 +288,11 @@
                     app:layout_constraintTop_toBottomOf="@+id/linearLayoutRVMiniAP" />
                 <!--section suivi de commande-->
                 <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constraintLayoutSuivi"
                     style="@style/ConstraintLayoutShapeBackGround"
                     android:layout_width="wrap_content"
 
                     android:layout_margin="@dimen/small_margin"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/textViewTitreEtatLivraison">
@@ -444,6 +445,21 @@
                             app:layout_constraintStart_toEndOf="@+id/textViewEtatPreparation" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!--cancel an order that is still waiting for validation-->
+                <Button
+                    android:id="@+id/buttonAnnulerCommande"
+                    style="@style/Widget.AppCompat.Button.Borderless.Colored"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/min_size_touch"
+                    android:text="@string/bt_annuler_commande"
+                    android:textColor="@color/red_100"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/constraintLayoutSuivi" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

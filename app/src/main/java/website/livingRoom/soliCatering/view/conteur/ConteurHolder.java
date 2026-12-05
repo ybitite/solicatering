@@ -18,6 +18,10 @@ public class ConteurHolder {
     private final NavController navController;
     private final BadgeDrawable badgeOrder;
     private final ConteurViewModel conteurViewModel;
+    //KEEP ONE INSTANCE OF THE LISTENER: A NEW METHOD REFERENCE IS A NEW OBJECT, SO
+    //removeOnDestinationChangedListener(this::onDestinationChanged) NEVER REMOVED ANYTHING
+    //AND A NEW LISTENER WAS ADDED ON EVERY onResume
+    private final NavController.OnDestinationChangedListener destinationChangedListener = this::onDestinationChanged;
 
 
     public ConteurHolder(FragmentConteurBinding binding, NavController navController, BadgeDrawable badgeOrder, ConteurViewModel conteurViewModel) {
@@ -30,12 +34,12 @@ public class ConteurHolder {
     public void registerListenerForVisibility() {
 
         //add on destination changer listener to navigation controller
-        navController.addOnDestinationChangedListener(this::onDestinationChanged);
+        navController.addOnDestinationChangedListener(destinationChangedListener);
     }
 
     public void unregisterListenerForVisibility() {
         //remove on destination changer listener
-        navController.removeOnDestinationChangedListener(this::onDestinationChanged);
+        navController.removeOnDestinationChangedListener(destinationChangedListener);
     }
 
     //to listen  change of destination and update conteur visibility wen destination change

@@ -18,7 +18,8 @@ import website.livingRoom.soliCatering.viewModel.ConteurViewModel;
 public class MainActivity extends AppCompatActivity {
 
     //FIELD
-    private static ActivityMainBinding binding;
+    //NOT STATIC: A STATIC BINDING KEEPS THE WHOLE VIEW TREE (AND THE ACTIVITY) ALIVE AFTER A ROTATION
+    private ActivityMainBinding binding;
     private ConteurViewModel conteurViewModel;
     private NavController navController;
     private ConteurHolder conteurHolder;

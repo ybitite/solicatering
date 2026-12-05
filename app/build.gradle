@@ -3,8 +3,18 @@ plugins {
 
 }
 
+// LOCAL, NON VERSIONED SETTINGS (SEE local.properties.example)
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+// BASE URL OF THE DISH / MENU PICTURES. EMPTY BY DEFAULT: THE APP WORKS OFFLINE AND SHOWS THE
+// LOGO AS PLACEHOLDER INSTEAD OF WAITING FOR AN UNREACHABLE SERVER
+def imageBaseUrl = localProperties.getProperty('soli.imageBaseUrl', '')
+
 android {
-    compileSdk 31
+    compileSdk 33
 
     defaultConfig {
         applicationId "website.livingRoom.soliCatering"
@@ -19,12 +29,35 @@ android {
             }
         }
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "IMAGE_BASE_URL", "\"" + imageBaseUrl + "\""
+    }
+
+    // RELEASE SIGNING: KEYSTORE DESCRIBED IN local.properties (NEVER COMMITTED), SEE local.properties.example.
+    // WITHOUT IT THE RELEASE APK IS UNSIGNED; soli.releaseWithDebugKey=true SIGNS IT WITH THE DEBUG KEY
+    // TO TRY THE RELEASE BUILD ON AN EMULATOR (NOT FOR DISTRIBUTION).
+    signingConfigs {
+        release {
+            if (localProperties.getProperty('soli.storeFile')) {
+                storeFile file(localProperties.getProperty('soli.storeFile'))
+                storePassword localProperties.getProperty('soli.storePassword')
+                keyAlias localProperties.getProperty('soli.keyAlias')
+                keyPassword localProperties.getProperty('soli.keyPassword')
+            }
+        }
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            // R8: SMALLER APK, CODE AND UNUSED RESOURCES REMOVED
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (localProperties.getProperty('soli.storeFile')) {
+                signingConfig signingConfigs.release
+            } else if (localProperties.getProperty('soli.releaseWithDebugKey') == 'true') {
+                signingConfig signingConfigs.debug
+            }
         }
     }
     compileOptions {
@@ -33,12 +66,13 @@ android {
     }
     buildFeatures {
         viewBinding true
+        dataBinding true
     }
 
-    dataBinding {
-        enabled true
+    // EXPORTED ROOM SCHEMAS ARE NEEDED BY THE MIGRATION TEST
+    sourceSets {
+        androidTest.assets.srcDirs += files("$projectDir/schemas".toString())
     }
-    compileSdk 33
 
     buildToolsVersion '33.0.1'
     namespace 'website.livingRoom.soliCatering'
@@ -46,23 +80,29 @@ android {
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.8.0'
+    implementation 'com.google.android.material:material:1.9.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'androidx.lifecycle:lifecycle-livedata:2.5.1'
     implementation 'androidx.navigation:navigation-fragment:2.5.3'
     implementation 'androidx.navigation:navigation-ui:2.5.3'
-    implementation 'androidx.preference:preference:1.2.0'
-    implementation 'androidx.recyclerview:recyclerview:1.3.0-rc01'
+    implementation 'androidx.preference:preference:1.2.1'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
     implementation 'androidx.gridlayout:gridlayout:1.0.0'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'androidx.lifecycle:lifecycle-viewmodel:2.5.1'
     implementation 'com.squareup.picasso:picasso:2.71828'
-    implementation 'com.squareup.okhttp3:okhttp:5.0.0-alpha.11'
-    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.10'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
 
+    testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
-    implementation 'androidx.room:room-common:2.5.0'
-    implementation 'androidx.room:room-runtime:2.5.0'
-    annotationProcessor 'androidx.room:room-compiler:2.5.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-contrib:3.5.1'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test:rules:1.5.0'
+    androidTestImplementation 'androidx.room:room-testing:2.5.2'
+    androidTestImplementation 'androidx.arch.core:core-testing:2.2.0'
+    implementation 'androidx.room:room-common:2.5.2'
+    implementation 'androidx.room:room-runtime:2.5.2'
+    annotationProcessor 'androidx.room:room-compiler:2.5.2'
 }

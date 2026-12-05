@@ -29,6 +29,11 @@ public class ClientRepository {
         return client;
     }
 
+    //LAST SAVED CLIENT, FOR THE PRE-FILLING OF THE DELIVERY FORM
+    public LiveData<Client> observeDernierClient() {
+        return clientDAO.observeDernierClient();
+    }
+
     //insert client "the call of the methode is not from  main thread"
     public void insertClient(Client client) {
         if (clientDAO.update(client) <= 0) {

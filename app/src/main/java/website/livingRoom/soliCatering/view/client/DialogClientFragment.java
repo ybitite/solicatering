@@ -52,7 +52,7 @@ public class DialogClientFragment extends DialogFragment {
         super.onViewCreated(view, savedInstanceState);
 
         dialogClientHolder= new DialogClientHolder(binding,clientViewModel,conteurViewModel,clientRepository,panierRepository);
-        dialogClientHolder.bind();
+        dialogClientHolder.bind(getViewLifecycleOwner());
     }
 
     @Override

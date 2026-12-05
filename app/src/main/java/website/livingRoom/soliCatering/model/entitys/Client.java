@@ -5,6 +5,7 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
+import java.util.Locale;
 import java.util.Objects;
 
 import website.livingRoom.soliCatering.BR;
@@ -80,7 +81,7 @@ public class Client extends FormulaireEtat {
         return idClient;
     }
     public String getNomPrenom() {
-        return getNom().toUpperCase() + " " + getPrenom();
+        return getNom().toUpperCase(Locale.ROOT) + " " + getPrenom();
     }
     /*EQUAL ET HASH METHODE*/
     @Override

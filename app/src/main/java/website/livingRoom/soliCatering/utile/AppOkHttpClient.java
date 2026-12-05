@@ -13,6 +13,11 @@ import javax.net.ssl.X509TrustManager;
 
 import okhttp3.OkHttpClient;
 
+/**
+ * DEBUG ONLY: OkHttp client that accepts any certificate and any host name, to load the pictures
+ * of the local test server (self-signed certificate). Never use it for a release build:
+ * it disables the protection against man-in-the-middle attacks.
+ */
 public class AppOkHttpClient {
     public static OkHttpClient getTrustAllCertsClient() throws NoSuchAlgorithmException, KeyManagementException {
         TrustManager[] trustManagers = new TrustManager[]{

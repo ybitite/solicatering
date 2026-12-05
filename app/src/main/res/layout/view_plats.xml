@@ -68,7 +68,9 @@
                         android:text="@{plat.nom}"
                         android:hint="@string/titre_plat"
 
+                        android:layout_width="0dp"
                         android:layout_margin="@dimen/medium_margin"
+                        app:layout_constraintEnd_toStartOf="@+id/imageViewDegureEpice"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/imageViewPlatTop" />
 
@@ -104,9 +106,9 @@
                         android:contentDescription="@string/description_image_view_plus"
                         android:src="@drawable/plus"
 
-                        app:layout_constraintBottom_toBottomOf="@+id/buttonAnnuller"
+                        android:layout_marginTop="@dimen/medium_margin"
                         app:layout_constraintStart_toEndOf="@+id/textViewNbrPlat"
-                        app:layout_constraintTop_toTopOf="@+id/buttonAnnuller"
+                        app:layout_constraintTop_toBottomOf="@+id/textViewDiscription"
                         tools:ignore="ImageContrastCheck" />
 
                     <TextView
@@ -145,8 +147,6 @@
                         android:textColor="@color/grey_100"
                         app:layout_constraintBottom_toBottomOf="@+id/buttonAjouterPanier"
                         app:layout_constraintEnd_toStartOf="@+id/buttonAjouterPanier"
-                        app:layout_constraintHorizontal_bias="1.0"
-                        app:layout_constraintStart_toEndOf="@+id/imageButtonIncriment"
                         app:layout_constraintTop_toTopOf="@+id/buttonAjouterPanier" />
 
                     <Button
@@ -160,7 +160,7 @@
                         android:textColor="@color/white_100"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/textViewDiscription" />
+                        app:layout_constraintTop_toBottomOf="@+id/imageButtonIncriment" />
 
                     <!--button annuler-->
 

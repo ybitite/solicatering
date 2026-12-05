@@ -100,7 +100,8 @@ public class InformationLivraison extends FormulaireEtat {
 
     public String getNombreFormat() {
         //get resources from AppUtil
-        return nombre + " " + Helper.getString(R.string.text_point);
+        //NUMBER OF PERSONS (IT WAS SUFFIXED WITH "P", THE UNIT OF THE POINTS)
+        return nombre + " " + Helper.getString(R.string.text_personnes);
     }
 
     public String getTitreCatering() {

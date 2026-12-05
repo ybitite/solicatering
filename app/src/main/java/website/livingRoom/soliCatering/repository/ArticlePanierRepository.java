@@ -37,6 +37,11 @@ public class ArticlePanierRepository {
         return articlePanierDAO.getArticlePanier(articlePanier.getIdPlats(), articlePanier.getIdPanier()) != null;
     }
 
+    //LONGEST PREPARATION TIME (DAYS) OF THE DISHES OF THE BASKET
+    public LiveData<Integer> observeTempsPreparationMax(int idPanier) {
+        return articlePanierDAO.observeTempsPreparationMax(idPanier);
+    }
+
     //INSERT NEW ARTICLE PANIER IN DATA BASE call form background thread
     public void insert(ArticlePanier articlePanier) {
         articlePanierDAO.insert(articlePanier);

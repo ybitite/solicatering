@@ -32,4 +32,9 @@ public class MenuRepository {
     public Menu getMenu(int actuelMenuPoint) {
         return menuDAO.getMenus(actuelMenuPoint);
     }
+
+    //OBSERVE ONE MENU (FOR THE DELIVERY NOTICE)
+    public LiveData<Menu> observeMenu(int actuelMenuPoint) {
+        return menuDAO.observeMenu(actuelMenuPoint);
+    }
 }

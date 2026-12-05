@@ -76,12 +76,12 @@ public class Panier extends Entite{
 
     public String getPrixFormat() {
         //get resources from AppUtil
-        return prix + " " + Helper.getString(R.string.text_devise);
+        return Helper.formatPrix(prix);
     }
 
     public String getPrixTotalFormat() {
         //get resources from AppUtil
-        return prix * informationLivraison.getNombre() + " " + Helper.getString(R.string.text_devise);
+        return Helper.formatPrix(prix * informationLivraison.getNombre());
     }
 
     public InformationLivraison getInformationLivraison() {

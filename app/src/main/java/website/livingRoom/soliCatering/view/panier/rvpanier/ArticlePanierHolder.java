@@ -101,6 +101,9 @@ public class ArticlePanierHolder extends RecyclerView.ViewHolder implements View
         //UPDATE RESTE POINT IN CONTEUR
         conteurViewModel.getConteur().upDatePointReste(articlePanierAndPlat.plat.getPoint()
                 * articlePanierAndPlat.articlePanier.getNombrePlat());
+
+        //SAVE THE NEW REMAINING POINTS (A SWIPE DELETE WAS NOT SAVED AND CAME BACK AFTER A RESTART)
+        conteurViewModel.saveConteur();
     }
 
     @Override

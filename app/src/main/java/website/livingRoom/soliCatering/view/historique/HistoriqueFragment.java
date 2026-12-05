@@ -58,7 +58,11 @@ public class HistoriqueFragment extends Fragment {
     private void observeDataAndUpdateView(PanierListAdapter panierListAdapter) {
 
         //OBSERVE DATA FROM LIVE DATA AND UPDATE RV WEN DATA CHANGE
-        historiqueViewModel.getListPanierWithArticlePanierAndPlat().observe(getViewLifecycleOwner(), panierListAdapter::submitList);
+        historiqueViewModel.getListPanierWithArticlePanierAndPlat().observe(getViewLifecycleOwner(), paniers -> {
+            panierListAdapter.submitList(paniers);
+            //EMPTY STATE INSTEAD OF A BLANK SCREEN WHEN THERE IS NO ORDER YET
+            binding.textViewHistoriqueVide.setVisibility(paniers == null || paniers.isEmpty() ? View.VISIBLE : View.GONE);
+        });
     }
 
     @Override

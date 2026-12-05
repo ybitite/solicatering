@@ -72,7 +72,8 @@ public class ArticlePanierListAdapter extends ListAdapter<ArticlePanierAndPlat, 
 
         @Override
         public boolean areContentsTheSame(@NonNull ArticlePanierAndPlat oldItem, @NonNull ArticlePanierAndPlat newItem) {
-            return oldItem.articlePanier.getNombrePlat() == oldItem.articlePanier.getNombrePlat();
+            //COMPARE THE OLD ITEM WITH THE NEW ONE (IT WAS COMPARED WITH ITSELF, SO ALWAYS TRUE)
+            return oldItem.articlePanier.getNombrePlat() == newItem.articlePanier.getNombrePlat();
         }
     }
 }

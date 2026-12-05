@@ -59,6 +59,10 @@ public class MenuHolder extends RecyclerView.ViewHolder implements View.OnClickL
             //CHANGE COLOR OF ITEM WHEN IS CLICKED
             upDateCardViewColor(R.color.grey_100);
         }
+        else {
+            //A RECYCLED VIEW KEEPS ITS OLD COLOR: GIVE BACK THE DEFAULT BACKGROUND
+            binding.constraintLayoutMenu.setBackgroundResource(R.drawable.shape_background);
+        }
 
 
     }

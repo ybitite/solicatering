@@ -1,0 +1,17 @@
+# Copy this file to local.properties (never commit local.properties).
+# Copier ce fichier en local.properties (ne jamais le commiter).
+
+# Path of the Android SDK (Android Studio fills it automatically).
+sdk.dir=/path/to/Android/Sdk
+
+# Base URL of the menu / dish pictures (file name = nomPic column of the database).
+# Optional: empty by default, the app then shows the logo as placeholder (offline demo).
+soli.imageBaseUrl=https://example.org/solicatering/
+
+# Release signing (optional). Keep the keystore outside the repository.
+# soli.storeFile=/path/to/soli-release.jks
+# soli.storePassword=...
+# soli.keyAlias=soli
+# soli.keyPassword=...
+# Or, only to try the release build on an emulator (not for distribution):
+# soli.releaseWithDebugKey=true
